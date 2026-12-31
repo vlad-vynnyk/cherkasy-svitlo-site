@@ -28,7 +28,7 @@
 <main>
   <p class="muted"><a href="/">Світло Черкаси</a> · <a href="#en">English</a></p>
   <h1>Політика конфіденційності</h1>
-  <p class="muted">Застосунок «Світло Черкаси» для iOS. Чинна з 24 грудня 2026 року.</p>
+  <p class="muted">Застосунок «Світло Черкаси» для iOS. Редакція від 31 грудня 2026 року: додано розділ про сповіщення.</p>
 
   <p>Застосунок показує графік погодинних відключень електроенергії для вибраних адрес у Черкаській області. Облікових записів, реклами й аналітики в ньому немає.</p>
 
@@ -36,7 +36,7 @@
   <p>ФОП Винник Владислав Володимирович, м. Черкаси, Україна. Пошта: <a href="mailto:vlad.vynnyk@gmail.com">vlad.vynnyk@gmail.com</a>.</p>
 
   <h2>Що зберігається на вашому пристрої</h2>
-  <p>Назви адрес, які ви дали («Дім», «Батьки»), підчерга, а якщо ви шукали її за адресою чи рахунком — населений пункт, вулиця, будинок, квартира й номер особового рахунку. Ці дані зберігаються лише в застосунку на вашому пристрої. Вони зникають, коли ви видаляєте адресу або застосунок.</p>
+  <p>Назви адрес, які ви дали («Дім», «Батьки»), підчерга, а якщо ви шукали її за адресою чи рахунком — населений пункт, вулиця, будинок, квартира й номер особового рахунку. Вони зберігаються в застосунку на вашому пристрої й зникають, коли ви видаляєте адресу або застосунок. Що з цього потрапляє на сервер, описано нижче.</p>
 
   <h2>Що застосунок надсилає на наш сервер</h2>
   <ul>
@@ -44,7 +44,17 @@
     <li><b>Щоб підказати населений пункт, вулицю й будинок</b> — текст, який ви вводите в ці поля.</li>
     <li><b>Щоб знайти підчергу</b> — вибраний будинок і номер квартири або номер особового рахунку. Сервер запитує пошук відключень на сайті АТ «Черкасиобленерго» за вулицею й будинком або за номером рахунку, квартиру зіставляє сам і повертає вам відповідь. Раз на 7 днів, коли ви відкриваєте застосунок, він у такий самий спосіб перевіряє, чи не змінилася підчерга.</li>
   </ul>
-  <p>Сервер не зберігає ваших адрес і рахунків: вони не потрапляють у базу даних, журнали й резервні копії. Назви адрес на сервер не надсилаються.</p>
+  <p>Населений пункт, вулицю, будинок, квартиру й номер рахунку сервер не зберігає: вони не потрапляють у базу даних, журнали й резервні копії.</p>
+
+  <h2>Сповіщення (версія 1.1 і новіші)</h2>
+  <p>Якщо ви дозволили застосунку надсилати сповіщення, він передає на сервер, а сервер зберігає:</p>
+  <ul>
+    <li>випадковий ідентифікатор застосунку на вашому пристрої та адресу для доставки сповіщень (push-токен). Ідентифікатор створюється на пристрої й не пов'язаний з вашим ім'ям, Apple ID чи номером телефону;</li>
+    <li>назви ваших адрес («Дім», «Батьки») — вони стоять у заголовку сповіщення;</li>
+    <li>підчерги цих адрес і налаштування сповіщень для кожної з них.</li>
+  </ul>
+  <p>Населений пункт, вулиця, будинок, квартира й номер рахунку для сповіщень не передаються.</p>
+  <p>Ці дані сервер зберігає, доки ви користуєтеся сповіщеннями. Адресу, видалену в застосунку, він прибирає після наступного зв'язку із застосунком. Якщо ви вимкнули сповіщення для застосунку в налаштуваннях телефона, застосунок під час наступного відкриття просить сервер прибрати назви адрес і токен. Усі дані пристрою сервер видаляє, коли служба доставки повідомляє, що застосунку на пристрої більше немає, або коли застосунок не зв'язувався із сервером 365 днів. Тексти надісланих сповіщень зберігаються до 7 днів. У резервних копіях бази видалені дані можуть лишатися ще до 14 днів.</p>
 
   <h2>IP-адреса</h2>
   <p>Як і будь-який сервер, наш бачить IP-адресу, з якої надійшов запит. Він тримає її в оперативній пам'яті, щоб обмежувати надто часті запити: враховує запити за останні 10 хвилин, а застарілий запис вилучає під час наступних запитів або перезапуску. У базу даних і журнали запитів адреса не записується.</p>
@@ -53,17 +63,18 @@
   <ul>
     <li><b>АТ «Черкасиобленерго»</b> отримує від нашого сервера запит пошуку: вулицю й будинок або номер рахунку. Вашої IP-адреси та будь-яких відомостей про пристрій воно від нас не отримує.</li>
     <li><b>Хостинг.</b> Сервер розміщено в дата-центрі Hetzner у Німеччині.</li>
+    <li><b>Служби доставки сповіщень.</b> Щоб сповіщення дійшло на ваш пристрій, сервер передає push-токен і текст сповіщення з назвами адрес службі Expo (650 Industries, Inc., США), а вона — службі сповіщень Apple.</li>
     <li><b>Apple</b> може передавати розробникові знеособлену статистику використання та звіти про збої, якщо ви дозволили це в налаштуваннях пристрою.</li>
   </ul>
   <p>Ми не продаємо дані й не передаємо їх для реклами.</p>
 
   <h2>Ваші права й звернення</h2>
-  <p>Оскільки ми не зберігаємо ваших адрес і рахунків на сервері, видалити їх можна самостійно: видаліть адресу або застосунок. З будь-яким питанням щодо даних пишіть на <a href="mailto:vlad.vynnyk@gmail.com">vlad.vynnyk@gmail.com</a>.</p>
+  <p>Свої дані ви прибираєте самі. Адреси й рахунки є лише на пристрої: видаліть адресу або застосунок. Дані для сповіщень сервер прибирає, коли ви видаляєте адресу, вимикаєте сповіщення для застосунку й відкриваєте його, або видаляєте застосунок — у строки з розділу «Сповіщення». З будь-яким питанням щодо даних пишіть на <a href="mailto:vlad.vynnyk@gmail.com">vlad.vynnyk@gmail.com</a>.</p>
 
   <hr>
 
   <h1 id="en">Privacy Policy</h1>
-  <p class="muted">“Svitlo Cherkasy” (Світло Черкаси) app for iOS. Effective 24 December 2026.</p>
+  <p class="muted">“Svitlo Cherkasy” (Світло Черкаси) app for iOS. Revised 31 December 2026: a section on notifications was added.</p>
 
   <p>The app shows the hourly power outage schedule for the addresses you choose in Cherkasy region, Ukraine. It has no accounts, no advertising and no analytics.</p>
 
@@ -71,7 +82,7 @@
   <p>Vladyslav Vynnyk, sole proprietor (ФОП Винник Владислав Володимирович), Cherkasy, Ukraine. E-mail: <a href="mailto:vlad.vynnyk@gmail.com">vlad.vynnyk@gmail.com</a>.</p>
 
   <h2>What is stored on your device</h2>
-  <p>The names you give your addresses, the outage group and, if you searched by address or account, the settlement, street, house, apartment and the electricity account number. This data is stored only inside the app on your device and is removed when you delete the address or the app.</p>
+  <p>The names you give your addresses, the outage group and, if you searched by address or account, the settlement, street, house, apartment and the electricity account number. It is stored inside the app on your device and is removed when you delete the address or the app. What reaches the server is described below.</p>
 
   <h2>What the app sends to our server</h2>
   <ul>
@@ -79,7 +90,17 @@
     <li><b>To suggest a settlement, street and house</b>: the text you type into these fields.</li>
     <li><b>To find the outage group</b>: the selected house and apartment number, or the electricity account number. The server queries the outage search on the website of JSC “Cherkasyoblenergo” by street and house or by account number, matches the apartment itself and returns the answer. Once every 7 days, when you open the app, it checks in the same way whether the group has changed.</li>
   </ul>
-  <p>The server does not store your addresses or account numbers: they are not written to the database, logs or backups. Address names are never sent to the server.</p>
+  <p>The server does not store the settlement, street, house, apartment or account number: they are not written to the database, logs or backups.</p>
+
+  <h2>Notifications (version 1.1 and later)</h2>
+  <p>If you allow the app to send notifications, it sends to the server, and the server stores:</p>
+  <ul>
+    <li>a random identifier of the app on your device and the delivery address for notifications (push token). The identifier is created on the device and is not linked to your name, Apple ID or phone number;</li>
+    <li>the names of your addresses (“Home”, “Parents”), which appear in the notification title;</li>
+    <li>the outage groups of these addresses and the notification settings for each of them.</li>
+  </ul>
+  <p>The settlement, street, house, apartment and account number are not sent for notifications.</p>
+  <p>The server keeps this data while you use notifications. An address deleted in the app is removed after the next contact with the app. If you turn notifications off for the app in your phone settings, the app asks the server to remove the address names and the token the next time you open it. All data of a device is deleted when the delivery service reports that the app is no longer on the device, or when the app has not contacted the server for 365 days. Texts of sent notifications are kept for up to 7 days. Deleted data may remain in database backups for up to 14 more days.</p>
 
   <h2>IP address</h2>
   <p>Like any server, ours sees the IP address a request comes from. It keeps the address in memory to limit overly frequent requests: it counts requests from the last 10 minutes and removes an outdated entry on later requests or on restart. The address is not written to the database or request logs.</p>
@@ -88,12 +109,13 @@
   <ul>
     <li><b>JSC “Cherkasyoblenergo”</b> receives the search request from our server: street and house, or the account number. It does not receive your IP address or any device information from us.</li>
     <li><b>Hosting.</b> The server is located in a Hetzner data centre in Germany.</li>
+    <li><b>Notification delivery services.</b> To deliver a notification to your device, the server passes the push token and the notification text with the address names to Expo (650 Industries, Inc., USA), which passes them to Apple's notification service.</li>
     <li><b>Apple</b> may provide the developer with anonymised usage statistics and crash reports if you have allowed this in your device settings.</li>
   </ul>
   <p>We do not sell data or share it for advertising.</p>
 
   <h2>Your rights and contact</h2>
-  <p>Because we do not keep your addresses or account numbers on the server, you can remove them yourself by deleting the address or the app. For any question about data, write to <a href="mailto:vlad.vynnyk@gmail.com">vlad.vynnyk@gmail.com</a>.</p>
+  <p>You remove your data yourself. Addresses and account numbers exist only on the device: delete the address or the app. Notification data is removed from the server when you delete an address, turn notifications off for the app and open it, or delete the app, within the periods given in the “Notifications” section. For any question about data, write to <a href="mailto:vlad.vynnyk@gmail.com">vlad.vynnyk@gmail.com</a>.</p>
 
 </main>
 </body>
